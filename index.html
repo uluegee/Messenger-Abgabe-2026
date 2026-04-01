@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAKOM - Eidgenössisches Departement für Umwelt, Verkehr, Energie und Kommunikation</title>
+    <style>
+        /* Schweizer Bundes-Design (Anlehnung an admin.ch) */
+        body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background-color: #f5f5f5; color: #333; margin: 0; padding: 0; }
+        
+        /* Header mit Schweizer Kreuz */
+        .admin-header { background-color: #ffffff; border-bottom: 2px solid #dc0018; padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; }
+        .logo-box { display: flex; align-items: center; }
+        .swiss-cross { background-color: #dc0018; color: white; font-weight: bold; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-right: 15px; }
+        .admin-text { font-size: 13px; font-weight: bold; text-transform: uppercase; line-height: 1.2; }
+
+        .container { max-width: 850px; margin: 30px auto; background: white; padding: 40px; border: 1px solid #ddd; }
+        
+        .breadcrumb { font-size: 12px; color: #666; margin-bottom: 20px; }
+        .stepper { display: flex; justify-content: space-between; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .step { font-size: 13px; color: #999; }
+        .step.active { color: #dc0018; font-weight: bold; }
+
+        h1 { font-size: 26px; color: #000; margin-bottom: 20px; font-weight: normal; }
+        p { line-height: 1.6; font-size: 15px; }
+        
+        .alert-box { background-color: #fff4f4; border: 1px solid #dc0018; padding: 20px; margin: 25px 0; }
+        .alert-title { color: #dc0018; font-weight: bold; margin-bottom: 5px; display: block; }
+        
+        .loading-area { display: none; text-align: center; padding: 50px 0; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #dc0018; border-radius: 50%; width: 45px; height: 45px; animation: spin 0.8s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .btn { background-color: #333; color: white; border: none; padding: 12px 25px; font-size: 15px; cursor: pointer; font-weight: bold; }
+        .btn:hover { background-color: #000; }
+        .btn-red { background-color: #dc0018; }
+
+        /* Prank-Screen */
+        #prank-screen { display: none; text-align: center; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 10000; padding-top: 80px; }
+        .joke-h { font-size: 55px; color: #dc0018; margin-bottom: 10px; }
+
+        .footer { max-width: 850px; margin: 20px auto; font-size: 11px; color: #777; padding: 10px; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<div class="admin-header">
+    <div class="logo-box">
+        <div class="swiss-cross">+</div>
+        <div class="admin-text">Schweizerische Eidgenossenschaft<br>Confédération suisse<br>Confederazione Svizzera</div>
+    </div>
+    <div style="font-size: 11px; font-weight: bold;">BAKOM</div>
+</div>
+
+<div class="container" id="main-ui">
+    <div class="breadcrumb">Startseite > Infrastruktur > Digitale Abgaben > Erfassung 2026</div>
+    
+    <div class="stepper">
+        <div id="s1" class="step active">1. Identifikation</div>
+        <div id="s2" class="step">2. Datenabgleich</div>
+        <div id="s3" class="step">3. Gebührenbescheid</div>
+    </div>
+
+    <!-- SCHRITT 1 -->
+    <div id="step-1">
+        <h1>Infrastrukturabgabe für Messenger-Dienste (IM-Abgabe)</h1>
+        <p>Gemäss Bundesbeschluss vom 14. September 2025 über die Finanzierung der digitalen Transformation ist die Nutzung von Instant-Messaging-Diensten (u.a. WhatsApp, Instagram, TikTok, Snapchat) auf Schweizer Staatsgebiet ab dem 2. April 2026 abgabepflichtig.</p>
+        
+        <div class="alert-box">
+            <span class="alert-title">System-Hinweis:</span>
+            Ihr Endgerät wurde über die IP-Adresse als aktives Nutzerkonto identifiziert. Eine Prüfung der Nutzungsintensität ist zwingend erforderlich, um den korrekten Tarif (A-D) festzulegen.
+        </div>
+
+        <p>Bitte starten Sie die Verifizierung, um eine automatische Maximalschätzung (Tarif D) zu vermeiden.</p>
+        
+        <button class="btn" onclick="startProcess()">Verifizierung starten</button>
+    </div>
+
+    <!-- SCHRITT 2 (Loading) -->
+    <div id="step-2" class="loading-area">
+        <h1>Datenabgleich läuft...</h1>
+        <div class="spinner"></div>
+        <p id="status-text" style="font-family: monospace;">Verbindung zu Swisscom/Sunrise/Salt wird hergestellt...</p>
+        <p style="font-size: 12px; color: #888;">Eingeloggte Konten werden mit der ID-Zentraldatenbank abgeglichen.</p>
+    </div>
+
+    <!-- SCHRITT 3 (Bescheid) -->
+    <div id="step-3" class="loading-area">
+        <h1 style="color: #dc0018;">PROVISORISCHER GEBÜHRENBESCHEID 2026</h1>
+        <div style="font-size: 50px; font-weight: bold; margin: 20px 0;">CHF 148.50</div>
+        <p><strong>Zahlungsfrist: 30 Tage nach Erhalt</strong></p>
+        <p>Basierend auf Ihrer Datennutzung wurden Sie in die <b>Kategorie "Intensivnutzer"</b> eingestuft. Die Abgabe wird direkt über Ihre Mobilfunkrechnung oder Steuererklärung erhoben.</p>
+        <br>
+        <button class="btn btn-red" onclick="triggerPrank()">Einsprache erheben (Online-Formular)</button>
+    </div>
+</div>
+
+<div id="prank-screen">
+    <h1 class="joke-h">APRIL, APRIL! 🤡</h1>
+    <p style="font-size: 22px;">Du wurdest gerade ordentlich verarscht!</p>
+    <p>Es gibt keine Messenger-Steuer für 2026 (hoffentlich...).</p>
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZleHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKVUn7iM8FMEU24/giphy.gif" width="300">
+    <br><br>
+    <button class="btn" onclick="location.reload()">Ich hab kurz geschwitzt...</button>
+</div>
+
+<div class="footer">
+    &copy; 2026 BAKOM - Bundesamt für Kommunikation | Rechtliche Grundlagen | Kontakt | Impressum
+</div>
+
+<script>
+    function startProcess() {
+        document.getElementById('step-1').style.display = 'none';
+        document.getElementById('step-2').style.display = 'block';
+        document.getElementById('s2').classList.add('active');
+        
+        let steps = [
+            "Prüfe Provider-Zuweisung...",
+            "Analysiere WhatsApp-Datenpakete (verschlüsselt)...",
+            "Gleiche Metadaten mit Bundesdatenbank ab...",
+            "Berechne kantonalen Zuschlag...",
+            "Erstelle Gebühren-PDF..."
+        ];
+        
+        let i = 0;
+        let interval = setInterval(() => {
+            if(i < steps.length) {
+                document.getElementById('status-text').innerText = steps[i];
+                i++;
+            } else {
+                clearInterval(interval);
+                showResult();
+            }
+        }, 1800);
+    }
+
+    function showResult() {
+        document.getElementById('step-2').style.display = 'none';
+        document.getElementById('step-3').style.display = 'block';
+        document.getElementById('s3').classList.add('active');
+    }
+
+    function triggerPrank() {
+        document.getElementById('main-ui').style.display = 'none';
+        document.getElementById('prank-screen').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
